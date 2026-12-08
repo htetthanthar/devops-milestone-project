@@ -7,6 +7,7 @@ Small Flask app with a `/health` endpoint, Dockerised, deployed to AWS ECS Farga
 
 ## Architecture
 
+<<<<<<< HEAD
 ```mermaid
 flowchart LR
   Dev["Push to main"] --> GH["GitHub Actions"]
@@ -17,3 +18,16 @@ flowchart LR
   TF --> ECR
   TF --> ECS
   TF --> CW["CloudWatch Logs"]
+=======
+## Deploy to AWS
+cd terraform
+terraform init
+terraform apply
+then build, tag and push the image to ECR, and force a new ECS deployment
+
+
+## Stack
+Flask, Docker, Terraform, AWS (VPC, ECR, ECS Fargate, CloudWatch), ap-southeast-
+
+1
+>>>>>>> 767ba67 (Stage 5: README with architecture diagram)
