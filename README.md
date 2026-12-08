@@ -18,10 +18,10 @@ flowchart LR
   TF --> ECS
   TF --> CW["CloudWatch Logs"]
 
-GitHub Actions builds the Docker image, pushes it to ECR, then forces a new ECS deployment. Terraform provisions the VPC, subnets, security group, ECR repository, ECS cluster/service/task definition, IAM execution role, and CloudWatch log group.
+# GitHub Actions builds the Docker image, pushes it to ECR, then forces a new ECS deployment. Terraform provisions the VPC, subnets, security group, ECR repository, ECS cluster/service/task definition, IAM execution role, and CloudWatch log group.
 Stack
 
-Flask 3.1.0, Python 3.12, Docker, Terraform, GitHub Actions, AWS (VPC, ECR, ECS Fargate, CloudWatch), ap-southeast-1
+# Flask 3.1.0, Python 3.12, Docker, Terraform, GitHub Actions, AWS (VPC, ECR, ECS Fargate, CloudWatch), ap-southeast-1
 Run locally
 bash
 
@@ -29,16 +29,16 @@ docker build -t devops-milestone:stage1 .
 docker run -d -p 5000:5000 --name milestone devops-milestone:stage1
 curl http://localhost:5000/health
 
-Deploy infrastructure
+# Deploy infrastructure
 bash
 
 cd terraform
 terraform init
 terraform apply
 
-CI/CD
+# CI/CD
 
-Push to main triggers .github/workflows/deploy.yml:
+# Push to main triggers .github/workflows/deploy.yml:
 checkout → configure AWS credentials → login to ECR → build and push image → aws ecs update-service --force-new-deployment → wait for service stable.
 
 AWS credentials are stored as GitHub repository secrets, never in the repo.
