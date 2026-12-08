@@ -1,7 +1,7 @@
 # DevOps Milestone Project
 
-**Live:** http://13.212.11.190:5000/health
-> Note: this is the ECS task public IP — it changes when the task restarts. There is no load balancer yet.
+**Live:** http://13.212.51.206:5000/health
+ Note: this is the ECS task public IP it changes when the task restarts. There is no load balancer yet.
 
 Small Flask app with a `/health` endpoint, Dockerised, deployed to AWS ECS Fargate with Terraform, and deployed automatically by GitHub Actions on every push to `main`.
 
@@ -59,6 +59,6 @@ AWS credentials are stored as GitHub repository secrets, never in the repo.
 
 ## Status
 
-- Stage 1: Flask app in Git, Dockerised locally, `/health` returns `{"status":"ok"}` — done
-- Stage 2: Terraform on AWS, ECS Fargate, live at the URL above — done
-- Stage 3: GitHub Actions CI/CD on push to `main` — done, first run green in 3m 12s
+- Stage 1: Flask app in Git, Dockerised locally, `/health` returns `{"status":"ok"}`  done
+- Stage 2: Terraform on AWS, ECS Fargate, live at the URL above  done
+- Stage 3: GitHub Actions CI/CD on push to `main`  done, first run green in 3m 12s
